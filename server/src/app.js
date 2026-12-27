@@ -1,0 +1,14 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import apiRoutes from "./routes/index.js";
+import { env } from "./config/env.js";
+import { errorHandler, notFound } from "./middleware/error.middleware.js";
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: env.clientOrigin }));
+app.use(express.json({ limit: "1mb" }));
+app.use("/api", apiRoutes);
+app.use(notFound);
+app.use(errorHandler);
+export default app;
