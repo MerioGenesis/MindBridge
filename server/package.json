@@ -2,9 +2,11 @@
   "name": "mindbridge",
   "version": "1.0.0",
   "description": "A platform where users can discover therapists, explore their specialisations and book appointments.",
-  "main": "index.js",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -13,7 +15,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/MerioGenesis/MindBridge/issues"
   },
